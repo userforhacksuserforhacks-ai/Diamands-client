@@ -6,7 +6,6 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
@@ -50,7 +49,9 @@ class MainActivity : Activity() {
             setPadding(18, 4, 18, 24)
         }
         scroll.addView(content)
-        outer.addView(scroll, LinearLayout.LayoutParams(0, 0, 1f))
+        outer.addView(scroll, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
 
         val nav = LinearLayout(this).apply {
             setPadding(10, 8, 10, 8)
@@ -85,13 +86,13 @@ class MainActivity : Activity() {
 
     private fun addLaunchButton() {
         val launch = Button(this).apply {
-            text = "LAUNCH"
+            text = "LAUNCH MINECRAFT"
             textSize = 18f
             isAllCaps = false
             setTextColor(Color.WHITE)
             setBackgroundColor(accent)
-            minHeight = 60
-            setPadding(20, 12, 20, 12)
+            minHeight = 64
+            setPadding(20, 14, 20, 14)
             setOnClickListener { launchMinecraft() }
         }
         content.addView(launch, LinearLayout.LayoutParams(
