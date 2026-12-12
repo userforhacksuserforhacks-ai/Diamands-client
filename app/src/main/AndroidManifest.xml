@@ -6,6 +6,7 @@
     <application
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:label="Diamands Client"
+        android:icon="@drawable/ic_launcher"
         android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
