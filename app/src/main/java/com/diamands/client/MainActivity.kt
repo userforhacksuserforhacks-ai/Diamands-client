@@ -83,6 +83,22 @@ class MainActivity : Activity() {
         setOnClickListener { action() }
     }
 
+    private fun addLaunchButton() {
+        val launch = Button(this).apply {
+            text = "LAUNCH"
+            textSize = 18f
+            isAllCaps = false
+            setTextColor(Color.WHITE)
+            setBackgroundColor(accent)
+            minHeight = 60
+            setPadding(20, 12, 20, 12)
+            setOnClickListener { launchMinecraft() }
+        }
+        content.addView(launch, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = 14 })
+    }
+
     private fun addCard(title: String, description: String, action: (() -> Unit)? = null) {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -132,7 +148,7 @@ class MainActivity : Activity() {
 
     private fun showHome() {
         base("CLIENT", "BEDROCK MOBILE • CLEAN • AD-FREE")
-        addCard("PLAY MINECRAFT", "Launch Minecraft Bedrock on this device") { launchMinecraft() }
+        addLaunchButton()
         addCard("CLIENT MODULES", "Open your Lunar-style module list with saved toggles") { showMods() }
         addCard("RESOURCE PACKS", "Import compatible .mcpack or .mcaddon files") { showPacks() }
         addCard("NO ADS", "No advertising SDK or ad placements are included.")
@@ -169,8 +185,15 @@ class MainActivity : Activity() {
 
     private fun launchMinecraft() {
         val intent = packageManager.getLaunchIntentForPackage("com.mojang.minecraftpe")
-        if (intent != null) startActivity(intent)
-        else Toast.makeText(this, "Minecraft Bedrock was not found.", Toast.LENGTH_LONG).show()
+        if (intent != null) {
+            try {
+                startActivity(intent)
+            } catch (_: Exception) {
+                Toast.makeText(this, "Could not open Minecraft.", Toast.LENGTH_LONG).show()
+            }
+        } else {
+            Toast.makeText(this, "Minecraft Bedrock was not found. Install Minecraft first.", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun openPackPicker() {
